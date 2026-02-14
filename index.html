@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interview Time Keeper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <h1>Interview Time Keeper</h1>
+        <p class="subtitle">Stay on track during interviews — optimized for tablets.</p>
+      </header>
+
+      <section class="card">
+        <h2>Setup</h2>
+        <div class="grid two">
+          <label class="field">
+            <span>Total interview time (minutes)</span>
+            <input id="totalMinutes" type="number" min="1" max="300" value="60" />
+          </label>
+          <label class="field">
+            <span>Number of questions (1–10)</span>
+            <input id="questionCount" type="number" min="1" max="10" value="5" />
+          </label>
+        </div>
+        <button id="applySetup" class="primary">Apply setup</button>
+      </section>
+
+      <section class="card">
+        <h2>Overall timer</h2>
+        <div class="timer">
+          <div>
+            <p class="timer__label">Total time remaining</p>
+            <p id="totalRemaining" class="timer__value">01:00:00</p>
+          </div>
+          <div class="timer__controls">
+            <button id="startAll" class="primary">Start all</button>
+            <button id="pauseAll" class="ghost">Pause all</button>
+            <button id="resetAll" class="danger">Reset</button>
+          </div>
+        </div>
+        <div class="summary">
+          <div>
+            <p class="summary__label">Elapsed</p>
+            <p id="totalElapsed" class="summary__value">00:00</p>
+          </div>
+          <div>
+            <p class="summary__label">Avg remaining per question</p>
+            <p id="avgRemaining" class="summary__value">00:00</p>
+          </div>
+          <div>
+            <p class="summary__label">Questions remaining</p>
+            <p id="questionsRemaining" class="summary__value">0</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Questions</h2>
+        <div id="questionList" class="question-list"></div>
+      </section>
+    </div>
+
+    <template id="questionTemplate">
+      <article class="question">
+        <div>
+          <h3 class="question__title">Question <span data-question-number></span></h3>
+          <p class="question__meta">Time spent: <span data-spent>00:00</span></p>
+          <p class="question__meta">Suggested time left: <span data-remaining>00:00</span></p>
+        </div>
+        <div class="question__controls">
+          <button data-start class="primary">Start</button>
+          <button data-stop class="ghost">Stop</button>
+          <button data-complete class="success">Mark done</button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

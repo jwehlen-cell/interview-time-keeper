@@ -1,0 +1,9 @@
+{
+  "name": "interview-time-keeper",
+  "version": "0.1.0",
+  "description": "Tablet-friendly interview timing app.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/smoke.test.js"
+  }
+}
