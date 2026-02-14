@@ -44,6 +44,29 @@ const stopActiveQuestion = () => {
   state.activeQuestionIndex = null;
 };
 
+const startNextQuestionFrom = (startIndex) => {
+  const nextIndex = state.questions.findIndex(
+    (question, idx) => idx > startIndex && !question.isComplete
+  );
+  const fallbackIndex =
+    nextIndex === -1
+      ? state.questions.findIndex((question) => !question.isComplete)
+      : nextIndex;
+
+  if (fallbackIndex === -1) {
+    state.activeQuestionIndex = null;
+    return;
+  }
+
+  stopActiveQuestion();
+  const nextQuestion = state.questions[fallbackIndex];
+  nextQuestion.isRunning = true;
+  state.activeQuestionIndex = fallbackIndex;
+  if (!state.timerId) {
+    startTimers();
+  }
+};
+
 const updateTotals = () => {
   const remainingQuestions = state.questions.filter((q) => !q.isComplete).length;
   const avgRemaining = calculateRemainingPerQuestion(
@@ -118,9 +141,8 @@ const renderQuestions = () => {
     completeButton.addEventListener("click", () => {
       question.isRunning = false;
       question.isComplete = true;
-      if (state.activeQuestionIndex === state.questions.indexOf(question)) {
-        state.activeQuestionIndex = null;
-      }
+      const currentIndex = state.questions.indexOf(question);
+      startNextQuestionFrom(currentIndex);
       updateTotals();
       updateQuestionUI();
     });
