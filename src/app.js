@@ -213,7 +213,7 @@ const applySetup = () => {
 
 applySetupButton.addEventListener("click", applySetup);
 startAllButton.addEventListener("click", () => {
-  startTimers();
+  startNextQuestionFrom(-1);
 });
 pauseAllButton.addEventListener("click", () => {
   pauseTimers();
